@@ -30,8 +30,8 @@ def print_help():
     print('机械革命 dGPU 开关控制')
     print("用法: python dgpu_ctrl.py [on|off|auto]")
     print("参数说明:")
-    print("  on    : 切换到独显模式")
-    print("  off   : 切换到集显模式")
+    print("  on    : 切换到混合模式(核显省电模式-OFF)")
+    print("  off   : 切换到仅集显模式(核显省电模式-ON)")
     print("  auto  : 自动模式")
 
 def send_mqtt(payload, wait_status=False):
@@ -66,9 +66,9 @@ def send_mqtt(payload, wait_status=False):
             return status_result
         client.loop_stop()
         client.disconnect()
-        # print("已发送MQTT指令:", payload["Action"])
+        # print("已发送 MQTT 指令:", payload["Action"])
     except Exception as e:
-        print("MQTT连接或发送失败:", e)
+        print("MQTT 连接或发送失败:", e)
     return None
 
 def main():
@@ -94,7 +94,7 @@ def main():
                 retry_count += 1
                 if retry_count >= MAX_RETRY:
                     print()
-                    print(f"重试超过 {MAX_RETRY} 次，dGPU关闭失败！")
+                    print(f"重试超过 {MAX_RETRY} 次，dGPU 关闭失败！")
                     break
                 continue
     elif arg == "auto":
