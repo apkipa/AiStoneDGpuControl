@@ -1,0 +1,18 @@
+# Native build products
+*.exe
+*.dll
+*.obj
+*.o
+*.res
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.map
+
+# Common IDE/build directories
+.vs/
+Debug/
+Release/
+build/
+out/
